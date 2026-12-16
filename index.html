@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
+<!-- بهبودها: ۱) STUN اول و TURN به‌عنوان پشتیبان (بدون relay-only) ۲) iceCandidatePoolSize برای اتصال سریع‌تر ۳) تایم‌اوت ۱۰ثانیه‌ای اتصال، سیگنال و ویدیو با خطای فارسی ۴) اتصال مجدد با قطع ICE و بازگشت به برنامه ۵) اندازه‌های clamp و چیدمان ۳۲۰px تا TV -->
 <meta charset="utf-8">
 <title>Nexus Live | پخش زنده</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -13,7 +14,7 @@
 html,body{height:100%}
 body{background:radial-gradient(900px 500px at 85% -10%,#8b5cf655 0,transparent 60%),radial-gradient(700px 500px at 0 110%,#22d3ee33 0,transparent 60%),radial-gradient(500px 300px at 50% 50%,#f43f5e14,transparent 70%),var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif;overflow:hidden;transition:background .4s}
 button,input{font:inherit;color:inherit}
-button{position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--bd);background:var(--gl);border-radius:14px;padding:9px 14px;backdrop-filter:blur(12px);transition:.2s}
+button{position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--bd);background:var(--gl);border-radius:14px;padding:9px 14px;font-size:clamp(13px,3.6vw,16px);line-height:1.4;max-width:100%;backdrop-filter:blur(12px);transition:.2s}
 button:hover{border-color:var(--c);box-shadow:0 0 14px #22d3ee44}button:active{transform:scale(.95)}
 :focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .rp{position:absolute;border-radius:50%;background:#fff6;transform:scale(0);animation:rp .6s linear;pointer-events:none}@keyframes rp{to{transform:scale(4);opacity:0}}
@@ -21,7 +22,7 @@ button:hover{border-color:var(--c);box-shadow:0 0 14px #22d3ee44}button:active{t
 .cy{background:linear-gradient(135deg,#0891b2,var(--c));color:#04141a;border:0;font-weight:800;box-shadow:0 0 22px #22d3ee55}
 .dn{border-color:var(--p)}.on-b{background:#8b5cf644;border-color:var(--v)}
 .glass{background:var(--gl);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(18px)}
-input{background:rgba(127,127,127,.15);border:1px solid var(--bd);border-radius:14px;padding:11px 14px;width:100%}
+input{background:rgba(127,127,127,.15);border:1px solid var(--bd);border-radius:14px;padding:11px 14px;width:100%;min-width:0;max-width:100%;font-size:16px;text-overflow:ellipsis}
 ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--v),var(--c));border-radius:9px}*{scrollbar-width:thin;scrollbar-color:var(--v) transparent}
 .scr{position:fixed;inset:0;display:none;overflow:auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .scr.on{display:block;animation:fin .45s ease}@keyframes fin{from{opacity:0;transform:scale(.97) translateY(10px)}}
@@ -29,11 +30,11 @@ input{background:rgba(127,127,127,.15);border:1px solid var(--bd);border-radius:
 #intro b{font-size:clamp(40px,12vw,84px);font-weight:800;background:linear-gradient(90deg,var(--c),var(--v),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;animation:zoom 1.9s cubic-bezier(.2,.8,.2,1)}
 @keyframes zoom{from{transform:scale(.4);opacity:0;filter:blur(20px)}60%{opacity:1;filter:none}to{transform:scale(1)}}@keyframes out{to{opacity:0;visibility:hidden}}
 .home,.erw{min-height:100%;display:grid;place-items:center;padding:20px}
-.card{width:min(440px,100%);padding:28px;text-align:center;display:grid;gap:14px}
+.card{width:min(440px,100%);padding:clamp(16px,5vw,28px);text-align:center;display:grid;gap:14px}
 .logo{width:92px;height:92px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:38px;background:radial-gradient(circle,#8b5cf655,transparent 70%);border:2px solid var(--v);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #8b5cf6aa}100%{box-shadow:0 0 0 28px #8b5cf600}}
-h1{font-size:34px;font-weight:800}.sub{color:var(--mu);line-height:1.9;font-size:14px}.row{display:flex;gap:8px;align-items:center}
-.stage{height:100%;display:grid;grid-template-rows:auto 1fr;gap:10px;padding:10px;max-width:1280px;margin:auto}
+h1{font-size:clamp(24px,7vw,34px);font-weight:800}.sub{color:var(--mu);line-height:1.9;font-size:14px}.row{display:flex;gap:8px;align-items:center;min-width:0}.row>input{flex:1 1 0;min-width:0}
+.stage{height:100%;min-height:600px;display:grid;grid-template-rows:auto 1fr;gap:10px;padding:10px;max-width:1280px;margin:auto}
 .bar{display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:13px;flex-wrap:wrap}.bar button{padding:4px 10px;font-size:13px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--mu);flex:none}.dot.ok,.dot.g{background:var(--g);box-shadow:0 0 8px var(--g)}.dot.wait,.dot.y{background:var(--y);animation:bl 1s infinite}.dot.off,.dot.r{background:var(--p)}.dot.lg{background:#a3e635}
 @keyframes bl{50%{opacity:.3}}.grow{flex:1}
@@ -47,8 +48,8 @@ video{width:100%;flex:1;min-height:0;object-fit:contain;background:#000}
 #spin{position:absolute;inset:0;display:none;place-items:center;background:#0008;color:#fff;gap:8px;text-align:center}#spin.on{display:grid;align-content:center}
 .sp{width:44px;height:44px;border:4px solid #fff3;border-top-color:var(--c);border-radius:50%;animation:rot .9s linear infinite;margin:auto}@keyframes rot{to{transform:rotate(360deg)}}
 .ctl{display:flex;gap:6px;padding:8px;justify-content:center;background:rgba(0,0,0,.5)}.ctl button{color:#fff}
-.chat{display:flex;flex-direction:column;min-height:0;padding:10px;gap:7px}
-#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;min-height:0;scroll-behavior:smooth}
+.chat{display:flex;flex-direction:column;min-height:260px;padding:10px;gap:7px}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;min-height:90px;scroll-behavior:smooth}
 .m{padding:6px 11px;border-radius:14px;background:var(--gl);font-size:14px;line-height:1.7;word-break:break-word;animation:pop .25s}
 .m b{color:var(--c);margin-inline-end:6px;font-size:12px}.m i{color:var(--mu);font-size:11px;font-style:normal;margin-inline-start:8px}.m.me{background:#8b5cf633}.m.pv{border:1px dashed var(--y)}.m.sys{background:none;color:var(--mu);font-size:12px;text-align:center}
 @keyframes pop{from{transform:translateY(8px) scale(.97);opacity:0}}
@@ -62,9 +63,9 @@ video{width:100%;flex:1;min-height:0;object-fit:contain;background:#000}
 #guide,#info{position:fixed;inset-inline:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:95;display:none;padding:16px;gap:10px;line-height:1.9;font-size:14px;max-width:460px;margin-inline:auto;background:var(--pn);border:1px solid var(--c)}
 #guide.on,#info.on{display:grid;animation:fin .3s}#info div.r{display:flex;justify-content:space-between;border-bottom:1px solid var(--bd);padding:2px 0}
 #off{position:fixed;top:0;inset-inline:0;background:var(--p);color:#fff;text-align:center;padding:6px;z-index:98;display:none;font-size:13px}
-@media(max-width:800px) and (orientation:portrait){.main{grid-template-columns:1fr;grid-template-rows:42% 1fr}.stage{padding:6px;gap:6px}h1{font-size:28px}}
-@media(orientation:landscape) and (max-height:520px){.main{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr}.stage{padding:4px;gap:4px}.bar{padding:3px 8px}}
-@media(min-width:1700px){body{zoom:1.35}}
+@media(max-width:800px) and (orientation:portrait){.main{grid-template-columns:1fr;grid-template-rows:minmax(190px,40%) minmax(300px,1fr)}.stage{padding:6px;gap:6px}}
+@media(orientation:landscape) and (max-height:520px){.main{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr}.stage{padding:4px;gap:4px;min-height:340px}.chat{min-height:0}.bar{padding:3px 8px}}
+@media(min-width:1700px){body{zoom:1.35}}@media(min-width:2400px){body{zoom:1.8}}.chat .row button{padding:8px 10px}@media(max-width:380px){.jr{flex-wrap:wrap}.jr button{flex:1 1 100%}.bar{gap:5px;padding:5px 8px}.card{gap:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -83,7 +84,7 @@ video{width:100%;flex:1;min-height:0;object-fit:contain;background:#000}
  <p class="sub">پخش زنده و چت گروهی مستقیم بین دستگاه‌ها. بدون سرور و بدون ذخیره‌سازی؛ همه چیز فقط در لحظه و در حافظه موقت.</p>
  <input id="name" maxlength="20" placeholder="نام شما" aria-label="نام کاربر">
  <button class="pri" id="bHost">شروع پخش زنده</button>
- <div class="row"><input id="code" inputmode="numeric" maxlength="6" placeholder="کد ۶ رقمی" aria-label="کد پخش"><button class="cy" id="bJoin" style="white-space:nowrap">ورود به پخش</button></div>
+ <div class="row jr"><input id="code" inputmode="numeric" maxlength="6" placeholder="کد ۶ رقمی" aria-label="کد پخش"><button class="cy" id="bJoin" style="white-space:nowrap">ورود به پخش</button></div>
  <button id="bTheme">🌗 تم روشن/تاریک</button>
 </div></div></section>
 
@@ -122,10 +123,10 @@ video{width:100%;flex:1;min-height:0;object-fit:contain;background:#000}
 /* ===== پیکربندی ===== */
 const $=s=>document.querySelector(s),PFX='nexuslive-',MAX=100,CODE_LEN=6;
 const T=(u)=>({urls:u,username:'openrelayproject',credential:'openrelayproject'});
-const ICE={iceTransportPolicy:'relay',iceServers:[ /* فقط اینترنت (TURN) */
- T('turn:openrelay.metered.ca:80'),T('turn:openrelay.metered.ca:443'),T('turn:openrelay.metered.ca:80?transport=tcp'),
- T('turn:openrelay.metered.ca:443?transport=tcp'),T('turns:openrelay.metered.ca:443?transport=tcp'),T('turns:openrelay.metered.ca:443')
- /* سرور TURN اختصاصی (مثلاً expressturn.com با حساب رایگان خودتان): {urls:'turn:relay1.expressturn.com:3478',username:'...',credential:'...'} */]};
+const ICE={iceCandidatePoolSize:4,iceServers:[ /* مرورگر خودش اول مسیر مستقیم/STUN را امتحان می‌کند و فقط در صورت نیاز سراغ TURN می‌رود */
+ {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']},
+ T('turn:openrelay.metered.ca:80'),T('turn:openrelay.metered.ca:443'),T('turn:openrelay.metered.ca:443?transport=tcp'),T('turns:openrelay.metered.ca:443?transport=tcp')
+ /* برای پایداری واقعی: کلید رایگان خودتان از metered.ca یا expressturn.com بگیرید و اینجا اضافه کنید */]};
 const REACT=['❤️','😂','😮','🔥','👏'],EMOS=['😀','😂','😍','😎','😭','😡','👍','🙏','🎉','💯','🤔','😴'];
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 const clean=(s,n=300)=>String(s||'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n);
@@ -133,7 +134,7 @@ const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const avatar=n=>{const a=document.createElement('span');a.className='av';a.textContent=[...n][0]||'؟';a.style.background=`hsl(${hue(n)},65%,45%)`;return a};
 
 /* ===== وضعیت ===== */
-let peer,role,code,stream,hostConn,locked=false,priv=false,iMuted=false,leaving=false,everOk=false,retry=0,joinT,statT,wl,unread=0,AC,retryFn,privTarget=null,prof=0,dataB=0,last={b:0,t:0},tyT,lastTy=0,myName=localStorage.getItem('nl_name')||'';
+let peer,role,code,stream,mediaT,hostT,gotVideo,hostConn,locked=false,priv=false,iMuted=false,leaving=false,everOk=false,retry=0,joinT,statT,wl,unread=0,AC,retryFn,privTarget=null,prof=0,dataB=0,last={b:0,t:0},tyT,lastTy=0,myName=localStorage.getItem('nl_name')||'';
 const conns=new Map(),calls=new Map(),muted=new Set();$('#name').value=myName;
 
 /* ===== ابزار UI ===== */
@@ -224,8 +225,8 @@ async function startHost(){
 }
 function mkHost(){
  code=String(100000+Math.floor(Math.random()*900000));
- peer=new Peer(PFX+code,{debug:0,config:ICE});
- peer.on('open',()=>{$('#codeV').textContent=code;status('ok','در حال پخش');renderUsers()});
+ peer=new Peer(PFX+code,{debug:0,config:ICE});clearTimeout(hostT);hostT=setTimeout(()=>{if(!(peer&&peer.open))fail('اتصال به سرور سیگنال برقرار نشد؛ اینترنت را بررسی کنید')},10000);
+ peer.on('open',()=>{clearTimeout(hostT);$('#codeV').textContent=code;status('ok','در حال پخش');renderUsers()});
  peer.on('error',e=>{if(e.type==='unavailable-id'){peer.destroy();mkHost()}else if(!leaving)status('off','خطای شبکه؛ تلاش مجدد…')});
  peer.on('disconnected',()=>{if(!leaving){status('wait','اتصال به سرور قطع شد…');setTimeout(()=>peer&&!peer.destroyed&&peer.reconnect(),1500)}});
  peer.on('connection',c=>{
@@ -259,22 +260,22 @@ function startJoin(){
  if(!/^\d{6}$/.test(code))return toast('کد باید ۶ رقم باشد');
  role='viewer';leaving=false;everOk=false;retry=0;openStage();$('#codeV').textContent=code;
  connect();guide('viewer');
- joinT=setTimeout(()=>{if(!everOk)fail('اتصال برقرار نشد. کد را بررسی کنید یا اینترنت/فیلترشکن خود را عوض کنید (اتصال فقط از طریق سرور رله انجام می‌شود).')},25000);
+ joinT=setTimeout(()=>{if(!everOk)fail('اتصال در ۱۰ ثانیه برقرار نشد. کد را بررسی کنید، اینترنت یا فیلترشکن را عوض کنید و دوباره تلاش کنید.')},10000);
 }
 function connect(){
  if(leaving)return;status('wait');try{peer&&peer.destroy()}catch(e){}
  peer=new Peer({debug:0,config:ICE});
  peer.on('open',()=>{
   hostConn=peer.connect(PFX+code,{reliable:true,metadata:{n:myName}});
-  hostConn.on('open',()=>{everOk=true;retry=0;clearTimeout(joinT);status('ok')});
+  hostConn.on('open',()=>{everOk=true;retry=0;clearTimeout(joinT);status('ok');clearTimeout(mediaT);mediaT=setTimeout(()=>{if(!gotVideo)fail('به پخش وصل شدیم اما ویدیو نرسید؛ احتمالاً شبکه‌ی شما به سرور TURN نیاز دارد. یک بار دیگر تلاش کنید.')},10000)});
   hostConn.on('data',o=>{if(o.t==='hello'){handle({t:'lock',v:o.lock});handle({t:'priv',v:o.priv});handle({t:'k',n:o.n-0})}else if(o.t==='mute'){iMuted=o.v;toast(o.v?'میزبان شما را ساکت کرد':'سکوت شما برداشته شد')}else handle(o)});
   hostConn.on('close',lost);hostConn.on('error',lost);
  });
- peer.on('call',call=>{call.answer();calls.set('h',call);call.on('stream',s=>{const v=$('#v');v.srcObject=s;v.play().catch(()=>{v.muted=true;$('#bSnd').textContent='🔇'})})});
+ peer.on('call',call=>{call.answer();calls.set('h',call);try{call.peerConnection.addEventListener('iceconnectionstatechange',()=>{if(call.peerConnection.iceConnectionState==='failed')lost()})}catch(e){}call.on('stream',s=>{const v=$('#v');v.srcObject=s;v.play().catch(()=>{v.muted=true;$('#bSnd').textContent='🔇'})})});
  peer.on('error',e=>{if(e.type==='peer-unavailable'&&!everOk)fail('پخشی با این کد پیدا نشد');else lost()});
  peer.on('disconnected',()=>{if(!leaving&&peer&&!peer.destroyed)peer.reconnect()});
 }
-$('#v').addEventListener('playing',()=>{$('#spin').classList.remove('on')});
+$('#v').addEventListener('playing',()=>{gotVideo=true;clearTimeout(mediaT);$('#spin').classList.remove('on')});
 function lost(){if(leaving)return;status('off');if(++retry>12&&everOk)return fail('پخش پایان یافته یا اتصال برقرار نشد');setTimeout(connect,Math.min(retry*1000,5000))}
 function fail(m){leaving=true;cleanup();$('#erm').textContent=m;show('er')}
 $('#bRetry').onclick=()=>retryFn&&retryFn();$('#bBack').onclick=()=>show('home');
@@ -311,7 +312,7 @@ $('#bCopy').onclick=()=>navigator.clipboard.writeText(code).then(()=>toast('کد
 $('#bShare').onclick=()=>navigator.share?navigator.share({title:'Nexus Live',text:'به پخش زنده من بپیوند! کد: '+code}).catch(()=>{}):$('#bCopy').click();
 $('#bLeave').onclick=()=>{if(role==='host')bc({t:'end'});leaving=true;setTimeout(leave,role==='host'?200:0)};
 function openStage(){
- show('st');$('#log').textContent='';Q.length=0;locked=priv=iMuted=false;privTarget=null;prof=0;dataB=0;last={b:0,t:0};
+ show('st');$('#log').textContent='';Q.length=0;locked=priv=iMuted=gotVideo=false;privTarget=null;prof=0;dataB=0;last={b:0,t:0};
  $('#bPriv').classList.remove('on-b');$('#pvb').style.display='none';$('#typ').textContent='';$('#users').textContent='';
  $('#cnt').textContent='۰';$('#bSnd').textContent='🔊';$('#spin').classList.toggle('on',role==='viewer');status('wait');
  clearInterval(statT);statT=setInterval(stats,1000);
@@ -319,7 +320,7 @@ function openStage(){
 }
 /* ===== آزادسازی کامل منابع ===== */
 function cleanup(){
- clearInterval(statT);clearTimeout(joinT);clearTimeout(tyT);
+ clearInterval(statT);clearTimeout(joinT);clearTimeout(tyT);clearTimeout(mediaT);clearTimeout(hostT);
  const v=$('#v');if(stream)stream.getTracks().forEach(t=>t.stop());
  if(v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}
  conns.forEach(c=>{try{c.close()}catch(e){}});conns.clear();calls.forEach(c=>{try{c.close()}catch(e){}});calls.clear();muted.clear();
@@ -330,6 +331,7 @@ function cleanup(){
 function leave(){cleanup();show('home')}
 function saveName(){myName=clean($('#name').value,20);if(!myName){toast('لطفاً نام خود را وارد کنید');$('#name').focus();return false}localStorage.setItem('nl_name',myName);return true}
 $('#code').oninput=e=>e.target.value=en(e.target.value).replace(/\D/g,'');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&role==='viewer'&&!leaving&&!(hostConn&&hostConn.open)){retry=0;connect()}});
 addEventListener('pagehide',()=>{try{peer&&peer.destroy()}catch(e){}});
 </script>
 </body>
